@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فيوتشر آسيتس">
+<meta name="theme-color" content="#0F2A4A">
+<title>فيوتشر آسيتس العقارية</title>
+<style>
+:root{
+  --navy:#0F2A4A; --navy2:#173B63; --gold:#C9A227; --gold2:#E2C15A;
+  --silver:#8A94A6; --bg:#F5F7FA; --card:#FFFFFF; --line:#E3E8EF;
+  --ok:#1E7E34; --warn:#D97706; --danger:#C0392B; --text:#12233A; --muted:#667085;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--text); padding-bottom:80px;}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff;
+  padding:14px 16px; padding-top:max(14px,env(safe-area-inset-top));
+  display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:50;
+  box-shadow:0 2px 12px rgba(15,42,74,.25);}
+header img{width:46px; height:46px; object-fit:contain; border-radius:10px; background:#fff; padding:4px;}
+.brand-fallback{width:46px;height:46px;border-radius:10px;background:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:800;color:var(--navy);
+  border:2px solid var(--gold);font-size:18px;}
+header h1{font-size:15px; margin:0; line-height:1.3;}
+header small{color:var(--gold2); font-size:10px; letter-spacing:1px;}
+.wrap{padding:14px; max-width:1100px; margin:0 auto;}
+.cards{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px;}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px;
+  box-shadow:0 1px 4px rgba(16,24,40,.04);}
+.stat span{font-size:12px; color:var(--muted);}
+.stat b{display:block; font-size:20px; color:var(--navy); margin-top:4px;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:14px; margin-bottom:12px; box-shadow:0 1px 4px rgba(16,24,40,.04);}
+h2.sec{font-size:15px; margin:0 0 10px; color:var(--navy); border-right:4px solid var(--gold);
+  padding-right:8px; display:flex; align-items:center; justify-content:space-between;}
+table{width:100%; border-collapse:collapse; font-size:12.5px;}
+th,td{padding:9px 7px; border-bottom:1px solid var(--line); text-align:right; vertical-align:middle;}
+th{background:var(--navy); color:#fff; font-size:11.5px; font-weight:600; white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+.table-wrap{overflow-x:auto; border-radius:12px; border:1px solid var(--line); background:#fff;}
+button{cursor:pointer; font-family:inherit;}
+.btn{background:var(--navy); color:#fff; border:none; border-radius:10px;
+  padding:10px 14px; font-size:13px; font-weight:600;}
+.btn.gold{background:var(--gold); color:#12233A;}
+.btn.ghost{background:#fff; color:var(--navy); border:1px solid var(--line);}
+.btn.danger{background:var(--danger); color:#fff;}
+.btn.sm{padding:6px 10px; font-size:11.5px; border-radius:8px;}
+.row-actions{display:flex; gap:6px; flex-wrap:wrap;}
+.iconbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;}
+.iconbtn.edit{color:var(--navy);} .iconbtn.del{color:var(--danger);}
+.toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
+input,select,textarea{width:100%; padding:10px 12px; border:1.5px solid var(--line);
+  border-radius:10px; font-family:inherit; font-size:13.5px; background:#fff; color:var(--text);}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--gold);}
+label{font-size:12px; color:var(--muted); display:block; margin:10px 0 5px; font-weight:600;}
+.badge{display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;}
+.b-ok{background:#E7F6EC; color:var(--ok);} .b-warn{background:#FEF3E2; color:var(--warn);}
+.b-danger{background:#FDECEA; color:var(--danger);} .b-muted{background:#EEF2F6; color:var(--muted);}
+.money{font-weight:700; color:var(--navy); white-space:nowrap; font-size:12px;}
+nav.tabs{display:flex; gap:6px; overflow-x:auto; padding:10px 14px 0; scrollbar-width:none;
+  position:sticky; top:74px; background:var(--bg); z-index:40;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto; padding:9px 14px; border-radius:12px 12px 0 0; background:#E9EDF2;
+  border:none; font-size:12.5px; font-weight:700; color:var(--muted); white-space:nowrap;}
+nav.tabs button.active{background:#fff; color:var(--navy); border-top:3px solid var(--gold);}
+.panel{display:none;} .panel.active{display:block;}
+.modal-bg{position:fixed; inset:0; background:rgba(15,42,74,.5); display:none;
+  align-items:flex-end; justify-content:center; z-index:100;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff; width:100%; max-width:600px; max-height:92vh; overflow-y:auto;
+  border-radius:20px 20px 0 0; padding:18px;}
+@media(min-width:600px){.modal-bg{align-items:center;} .modal{border-radius:20px;}}
+.modal h3{margin:0 0 4px; font-size:16px; color:var(--navy);}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.form-grid .full{grid-column:1/-1;}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;} .cards{grid-template-columns:1fr 1fr;}}
+.login-wrap{min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,var(--navy),#08182B); padding:20px;}
+.login-card{background:#fff; border-radius:22px; padding:28px 22px; width:100%; max-width:380px;
+  text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.login-card img{width:100px; margin-bottom:6px; object-fit:contain;}
+.login-card .brand{font-size:18px; font-weight:800; color:var(--navy); margin:6px 0 2px;}
+.login-card .brand-sub{font-size:10px; color:var(--gold); letter-spacing:2px; margin-bottom:18px;}
+.login-card h3{font-size:15px; color:var(--navy); margin:0 0 4px;}
+.login-card p{font-size:12px; color:var(--muted); margin:0 0 14px;}
+.login-card input{text-align:center; margin-bottom:10px; font-size:15px; padding:12px;}
+.login-card .btn{width:100%; padding:13px; font-size:14px;}
+.err{color:var(--danger); font-size:12px; min-height:18px; margin-bottom:6px;}
+.hint{font-size:11.5px; color:var(--muted); line-height:1.7;}
+.alert-list{list-style:none; padding:0; margin:0;}
+.alert-list li{background:#fff; border-radius:12px; padding:10px 12px; margin-bottom:8px;
+  border-right:4px solid var(--warn); font-size:12.5px;}
+.alert-list li.danger{border-right-color:var(--danger);}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <img src="logo.png" alt="FA" onerror="this.style.display='none'">
+    <div class="brand">فيوتشر آسيتس العقارية</div>
+    <div class="brand-sub">FUTURE ASSETS REAL ESTATE</div>
+    <h3>تسجيل الدخول</h3>
+    <p>أدخل بريدك الإلكتروني ورمز PIN</p>
+    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" dir="ltr" autocomplete="username">
+    <input type="password" id="loginPin" placeholder="رمز PIN" maxlength="6" inputmode="numeric"
+      dir="ltr" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button class="btn gold" onclick="doLogin()">دخول</button>
+  </div>
+</div>
+
+<div id="appScreen" style="display:none;">
+  <header>
+    <img src="logo.png" alt="FA" onerror="this.outerHTML='<div class=&quot;brand-fallback&quot;>FA</div>'">
+    <div>
+      <h1>فيوتشر آسيتس العقارية</h1>
+      <small>FUTURE ASSETS REAL ESTATE</small>
+    </div>
+    <button class="btn ghost sm" style="margin-inline-start:auto;" onclick="doLogout()">خروج</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-tab="dashboard" onclick="switchTab('dashboard',this)">لوحة التحكم</button>
+    <button data-tab="properties" onclick="switchTab('properties',this)">العقارات</button>
+    <button data-tab="contracts" onclick="switchTab('contracts',this)">العقود</button>
+    <button data-tab="payments" onclick="switchTab('payments',this)">الدفعات</button>
+    <button data-tab="settings" onclick="switchTab('settings',this)">الإعدادات</button>
+  </nav>
+
+  <main class="wrap">
+    <section class="panel active" id="panel-dashboard">
+      <div class="cards">
+        <div class="stat"><span>العقود</span><b id="stContracts">0</b></div>
+        <div class="stat"><span>العقارات</span><b id="stProps">0</b></div>
+        <div class="stat"><span>الدفعات القادمة</span><b id="stPayments">0</b></div>
+        <div class="stat"><span>خلال 30 يوم</span><b id="stDue30">0</b></div>
+      </div>
+      <div class="card">
+        <h2 class="sec">تنبيهات</h2>
+        <div id="alertsBox" class="hint">جاري التحميل...</div>
+      </div>
+      <div class="card">
+        <h2 class="sec">أقرب الدفعات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>المستأجر</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+            <tbody id="upcomingBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-properties">
+      <div class="toolbar">
+        <button class="btn gold" onclick="openPropModal()">+ إضافة عقار</button>
+        <input type="search" id="propSearch" placeholder="بحث..." style="flex:1;min-width:140px;" oninput="renderProperties()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>اسم العقار</th><th>العنوان</th><th>النوع</th><th>الوحدات</th><th>إجراء</th></tr></thead>
+          <tbody id="propsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-contracts">
+      <div class="toolbar">
+        <button class="btn gold" onclick="openContractModal()">+ إضافة عقد</button>
+        <input type="search" id="contractSearch" placeholder="بحث بالاسم أو رقم العقد..." style="flex:1;min-width:140px;" oninput="renderContracts()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المستأجر</th><th>رقم العقد</th><th>النهاية</th><th>الدورية</th><th>القيمة السنوية</th><th>إجراء</th></tr></thead>
+          <tbody id="contractsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-payments">
+      <div class="toolbar">
+        <button class="btn gold" onclick="openPaymentModal()">+ إضافة دفعة</button>
+        <input type="search" id="paymentSearch" placeholder="بحث..." style="flex:1;min-width:140px;" oninput="renderPayments()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المستأجر</th><th>التاريخ</th><th>المبلغ</th><th>خدمات</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="paymentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-settings">
+      <div class="card">
+        <h2 class="sec">النسخ الاحتياطي</h2>
+        <p class="hint">البيانات محفوظة على جهازك فقط. صدّر نسخة JSON بانتظام.</p>
+        <div class="row-actions" style="margin-top:10px;">
+          <button class="btn" onclick="exportData()">تصدير JSON</button>
+          <button class="btn ghost" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="sec">إعدادات الدخول</h2>
+        <label>البريد المسموح</label>
+        <input type="email" id="setEmail" dir="ltr">
+        <label>رمز PIN جديد (اتركه فارغًا لعدم التغيير)</label>
+        <input type="password" id="setPin" maxlength="6" inputmode="numeric" dir="ltr">
+        <button class="btn gold" style="margin-top:12px;" onclick="saveAuth()">حفظ</button>
+      </div>
+      <div class="card">
+        <h2 class="sec">إعادة تعيين</h2>
+        <p class="hint">حذف كل البيانات المحلية والعودة للبيانات الأولية.</p>
+        <button class="btn danger" style="margin-top:8px;" onclick="resetAll()">إعادة تعيين</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+  /* ====== الإعدادات ====== */
+let ALLOWED_EMAIL = "Khaledmubarak5113@gmail.com";
+let PIN_CODE = "140414";
+const DB_NAME = "futureAssetsDB";
+let db = null;
+let state = { properties: [], contracts: [], payments: [] };
+
+/* ====== IndexedDB ====== */
+function openDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains("data")) d.createObjectStore("data");
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e);
+  });
+}
+function dbGet(key){
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("data","readonly").objectStore("data").get(key);
+    tx.onsuccess = () => resolve(tx.result);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function dbSet(key, val){
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("data","readwrite").objectStore("data").put(val, key);
+    tx.onsuccess = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ====== البيانات الأولية ====== */
+const SEED = {
+  properties: [
+    { id:"P1", name:"العقار الرئيسي - فيوتشر آسيتس", address:"الرياض", type:"تجاري", units:20, notes:"عقار رئيسي يحتوي العقود المسجلة" }
+  ],
+  contracts: [
+    { id:"C1", tenant:"عبدالله عبدالعزيز زيد العقيلي", phone:"0565589955", rep:"", contractNo:"10937552362 / 1-4", start:"2024-11-01", end:"2029-10-31", cycle:"نصف سنوي", installments:9, annualValue:95000, totalValue:475000, nextIssue:"2027-05-01", notes:"عدد الدفعات وقيمة العقد تحتاجان مطابقة.", propertyId:"P1" },
+    { id:"C2", tenant:"مؤسسة سيف مناع ناصر الحارثي للمقاولات", phone:"0503534838", rep:"", contractNo:"20026782733 / 1-5", start:"2025-10-01", end:"2027-02-15", cycle:"حسب الجدول", installments:3, annualValue:48000, totalValue:144000, nextIssue:"", notes:"تاريخ نهاية العقد 15 فبراير 2027؛ راجع خيار التجديد.", propertyId:"P1" },
+    { id:"C3", tenant:"شركة قهوة مزاج (شركة شخص واحد)", phone:"0566900032", rep:"مهدي ناصر مهدي السبيعي", contractNo:"20166389934 / 1-2", start:"2026-03-14", end:"2027-03-13", cycle:"نصف سنوي", installments:2, annualValue:90000, totalValue:90000, nextIssue:"", notes:"لا دفعات لاحقة في الجدول المتاح.", propertyId:"P1" },
+    { id:"C4", tenant:"عبدالرقيب ماجد محمد عبدالمحسن", phone:"0592035366", rep:"", contractNo:"10861012923 / 1-0", start:"2026-07-01", end:"2027-06-30", cycle:"نصف سنوي", installments:2, annualValue:21500, totalValue:21500, nextIssue:"2027-01-01", notes:"الإيجار 10,750 ريال والخدمات منفصلة.", propertyId:"P1" },
+    { id:"C5", tenant:"شركة عدسة الرؤيا للنظارات (شركة شخص واحد)", phone:"0599185555", rep:"بدر محمد مطلق الدوسري", contractNo:"20668238475 / 1-6", start:"2024-04-01", end:"2027-03-31", cycle:"نصف سنوي", installments:6, annualValue:66500, totalValue:199500, nextIssue:"", notes:"لا دفعات لاحقة في الجدول المتاح.", propertyId:"P1" },
+    { id:"C6", tenant:"مامز", phone:"0509132923", rep:"", contractNo:"20562627380 / 1-7", start:"2024-02-01", end:"2029-01-31", cycle:"سنوي", installments:5, annualValue:73500, totalValue:367500, nextIssue:"2027-02-01", notes:"تشمل 3,500 ريال خدمات مياه.", propertyId:"P1" },
+    { id:"C7", tenant:"مطاعم سمكاتي فرش", phone:"0537539237", rep:"لمياء صالح علي الهمامي", contractNo:"20687313083 / 1-5", start:"2024-08-01", end:"2029-07-31", cycle:"نصف سنوي", installments:10, annualValue:63500, totalValue:317500, nextIssue:"2027-02-01", notes:"تشمل 3,500 ريال خدمات.", propertyId:"P1" },
+    { id:"C8", tenant:"حسام سليمان عبدالوهاب سليمان", phone:"0595140666", rep:"", contractNo:"10801080437 / 1-2", start:"2026-05-04", end:"2027-05-03", cycle:"نصف سنوي", installments:2, annualValue:11300, totalValue:11300, nextIssue:"", notes:"لا دفعات لاحقة في الجدول المتاح.", propertyId:"P1" },
+    { id:"C9", tenant:"أحمد محمد عبدالعزيز عبد ربه", phone:"0547329641", rep:"", contractNo:"10391241977 / 4-2", start:"2026-04-01", end:"2027-03-31", cycle:"شهري", installments:12, annualValue:12400, totalValue:12400, nextIssue:"2027-01-01", notes:"تشمل 400 ريال مياه. آخر دفعة 1,037 ريال.", propertyId:"P1" },
+    { id:"C10", tenant:"FAREED UD DIN BABAR ZAHEER UD DIN BABAR", phone:"0567710509", rep:"", contractNo:"10482855058 / 1-2", start:"2026-04-02", end:"2027-04-01", cycle:"نصف سنوي", installments:2, annualValue:17500, totalValue:17500, nextIssue:"", notes:"لا دفعات لاحقة في الجدول المتاح.", propertyId:"P1" },
+    { id:"C11", tenant:"شركة موردن سايس التجارية", phone:"0502507444", rep:"", contractNo:"20101072564 / 1-0", start:"2026-08-10", end:"2028-08-09", cycle:"نصف سنوي", installments:4, annualValue:80000, totalValue:160000, nextIssue:"2027-02-10", notes:"نصف سنوي بحسب الجدول.", propertyId:"P1" },
+    { id:"C12", tenant:"نشاط مطلق نشاط الشريف", phone:"0556200865", rep:"", contractNo:"10266762191 / 1-0", start:"2026-08-01", end:"2027-07-31", cycle:"شهري", installments:12, annualValue:26400, totalValue:26400, nextIssue:"2027-01-01", notes:"الإصدار شهريًا في اليوم الأول.", propertyId:"P1" },
+    { id:"C13", tenant:"مؤسسة عبره عبدالعزيز حامد التجارية", phone:"0555018260", rep:"", contractNo:"20123707587 / 1-0", start:"2026-01-01", end:"2028-12-31", cycle:"سنوي", installments:3, annualValue:65000, totalValue:195000, nextIssue:"2027-01-01", notes:"الإيجار سنوي بحسب جدول العقد.", propertyId:"P1" },
+    { id:"C14", tenant:"يزيد بن محمد بن عبدالعزيز الغانم", phone:"0565102800", rep:"", contractNo:"10351397468 / 1-0", start:"2022-04-10", end:"2029-04-09", cycle:"حسب الجدول", installments:7, annualValue:107143, totalValue:750001, nextIssue:"2027-04-10", notes:"الدفعات غير متساوية بحسب الجدول.", propertyId:"P1" },
+    { id:"C15", tenant:"شركة نهيل الرياض العقارية", phone:"0534799966", rep:"", contractNo:"300002123895 / 1-2", start:"2021-06-11", end:"2032-06-10", cycle:"نصف سنوي", installments:22, annualValue:180000, totalValue:2277000, nextIssue:"2027-04-27", notes:"القيمة السنوية قبل الضريبة. الإجمالي يشمل الضريبة.", propertyId:"P1" },
+    { id:"C16", tenant:"شركة مستقبل الثروة للدعاية والإعلان", phone:"0571396666", rep:"", contractNo:"20998318211 / 1-2", start:"2024-07-01", end:"2027-06-30", cycle:"سنوي", installments:3, annualValue:110000, totalValue:330000, nextIssue:"", notes:"لا دفعات لاحقة في الجدول المتاح.", propertyId:"P1" },
+    { id:"C17", tenant:"شركة آدم الطبية", phone:"0598696171", rep:"", contractNo:"20843345783 / 1-5", start:"2023-09-15", end:"2028-09-14", cycle:"سنوي", installments:5, annualValue:120000, totalValue:612500, nextIssue:"2027-09-15", notes:"الدفعة السنوية تتضمن 2,500 ريال مياه.", propertyId:"P1" },
+    { id:"C18", tenant:"شركة تيار النخبة للصناعة", phone:"0544444696", rep:"", contractNo:"20598072535 / 1-0", start:"2026-06-20", end:"2027-06-19", cycle:"نصف سنوي", installments:2, annualValue:80000, totalValue:80000, nextIssue:"2026-12-20", notes:"نصف سنوي بحسب الجدول.", propertyId:"P1" },
+    { id:"C19", tenant:"شركة راية للصناعات الغذائية", phone:"0557279368", rep:"", contractNo:"20408137510 / 2-3", start:"2023-10-01", end:"2028-09-30", cycle:"نصف سنوي", installments:10, annualValue:95000, totalValue:475000, nextIssue:"2027-04-01", notes:"نصف سنوي بحسب الجدول.", propertyId:"P1" },
+    { id:"C20", tenant:"مؤسسة لمسات احترافية لتنظيم المعارض والمؤتمرات", phone:"0547195522", rep:"", contractNo:"20220490508 / 1-3", start:"2023-12-15", end:"2028-12-14", cycle:"سنوي", installments:5, annualValue:130000, totalValue:650000, nextIssue:"2026-12-15", notes:"الإيجار سنوي بحسب الجدول.", propertyId:"P1" }
+  ],
+  payments: [
+    { id:"PAY1", contractId:"C20", tenant:"مؤسسة لمسات احترافية لتنظيم المعارض والمؤتمرات", contractNo:"20220490508 / 1-3", issueDate:"2026-12-15", amount:130000, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY2", contractId:"C18", tenant:"شركة تيار النخبة للصناعة", contractNo:"20598072535 / 1-0", issueDate:"2026-12-20", amount:40000, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY3", contractId:"C4", tenant:"عبدالرقيب ماجد محمد عبدالمحسن", contractNo:"10861012923 / 1-0", issueDate:"2027-01-01", amount:10750, services:1500, status:"بانتظار التحقق", notes:"خدمات منفصلة وفق المطالبة." },
+    { id:"PAY4", contractId:"C9", tenant:"أحمد محمد عبدالعزيز عبد ربه", contractNo:"10391241977 / 4-2", issueDate:"2027-01-01", amount:1033, services:0, status:"بانتظار التحقق", notes:"تاريخ إصدار الدفعة." },
+    { id:"PAY5", contractId:"C12", tenant:"نشاط مطلق نشاط الشريف", contractNo:"10266762191 / 1-0", issueDate:"2027-01-01", amount:2200, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY6", contractId:"C13", tenant:"مؤسسة عبره عبدالعزيز حامد التجارية", contractNo:"20123707587 / 1-0", issueDate:"2027-01-01", amount:65000, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY7", contractId:"C6", tenant:"مامز", contractNo:"20562627380 / 1-7", issueDate:"2027-02-01", amount:73500, services:0, status:"بانتظار التحقق", notes:"تشمل مياه 3,500 ريال." },
+    { id:"PAY8", contractId:"C7", tenant:"مطاعم سمكاتي فرش", contractNo:"20687313083 / 1-5", issueDate:"2027-02-01", amount:31750, services:0, status:"بانتظار التحقق", notes:"تشمل مياه 1,750 ريال." },
+    { id:"PAY9", contractId:"C11", tenant:"شركة موردن سايس التجارية", contractNo:"20101072564 / 1-0", issueDate:"2027-02-10", amount:40000, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY10", contractId:"C19", tenant:"شركة راية للصناعات الغذائية", contractNo:"20408137510 / 2-3", issueDate:"2027-04-01", amount:47500, services:0, status:"بانتظار التحقق", notes:"" },
+    { id:"PAY11", contractId:"C14", tenant:"يزيد بن محمد بن عبدالعزيز الغانم", contractNo:"10351397468 / 1-0", issueDate:"2027-04-10", amount:125000, services:0, status:"بانتظار التحقق", notes:"دفعة غير متساوية بحسب الجدول." },
+    { id:"PAY12", contractId:"C15", tenant:"شركة نهيل الرياض العقارية", contractNo:"300002123895 / 1-2", issueDate:"2027-04-27", amount:90000, services:0, status:"بانتظار التحقق", notes:"قبل الضريبة. الضريبة 13,500 ريال." },
+    { id:"PAY13", contractId:"C1", tenant:"عبدالله عبدالعزيز زيد العقيلي", contractNo:"10937552362 / 1-4", issueDate:"2027-05-01", amount:47500, services:0, status:"بانتظار التحقق", notes:"تحتاج مطابقة مع الجدول الأصلي." },
+    { id:"PAY14", contractId:"C17", tenant:"شركة آدم الطبية", contractNo:"20843345783 / 1-5", issueDate:"2027-09-15", amount:122500, services:0, status:"بانتظار التحقق", notes:"تشمل مياه 2,500 ريال." }
+  ]
+};
+  /* ====== التخزين المحلي والدخول ====== */
+function loadSettings(){
+  const e = localStorage.getItem("fa_email");
+  const p = localStorage.getItem("fa_pin");
+  if(e) ALLOWED_EMAIL = e;
+  if(p) PIN_CODE = p;
+}
+function doLogin(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const pin = document.getElementById("loginPin").value.trim();
+  const err = document.getElementById("loginErr");
+  if(email.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()){
+    err.textContent = "البريد الإلكتروني غير مسموح"; return;
+  }
+  if(pin !== PIN_CODE){ err.textContent = "رمز PIN غير صحيح"; return; }
+  sessionStorage.setItem("fa_logged","1");
+  err.textContent = "";
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appScreen").style.display = "block";
+  initApp();
+}
+function doLogout(){
+  sessionStorage.removeItem("fa_logged");
+  location.reload();
+}
+function saveAuth(){
+  const e = document.getElementById("setEmail").value.trim();
+  const p = document.getElementById("setPin").value.trim();
+  if(e){ ALLOWED_EMAIL = e; localStorage.setItem("fa_email", e); }
+  if(p){ PIN_CODE = p; localStorage.setItem("fa_pin", p); }
+  alert("تم الحفظ");
+}
+
+/* ====== التحميل والحفظ ====== */
+async function initApp(){
+  await openDB();
+  let saved = await dbGet("state");
+  if(!saved){ saved = JSON.parse(JSON.stringify(SEED)); await dbSet("state", saved); }
+  state = saved;
+  if(!state.properties) state.properties = [];
+  if(!state.contracts) state.contracts = [];
+  if(!state.payments) state.payments = [];
+  renderAll();
+}
+async function saveState(){
+  await dbSet("state", state);
+}
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function fmt(n){ return (Number(n)||0).toLocaleString("ar-SA"); }
+function daysUntil(dateStr){
+  if(!dateStr) return 9999;
+  const d = new Date(dateStr + "T00:00:00");
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  return Math.round((d - now)/86400000);
+}
+
+/* ====== التنقل ====== */
+function switchTab(name, btn){
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + name).classList.add("active");
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  if(name === "settings"){
+    document.getElementById("setEmail").value = ALLOWED_EMAIL;
+  }
+}
+
+/* ====== العرض ====== */
+function renderAll(){ renderDashboard(); renderProperties(); renderContracts(); renderPayments(); }
+
+function renderDashboard(){
+  document.getElementById("stContracts").textContent = state.contracts.length;
+  document.getElementById("stProps").textContent = state.properties.length;
+  const upcoming = state.payments.slice().sort((a,b)=> (a.issueDate||"").localeCompare(b.issueDate||""));
+  document.getElementById("stPayments").textContent = upcoming.length;
+  const due30 = upcoming.filter(p => { const d = daysUntil(p.issueDate); return d >= 0 && d <= 30; });
+  document.getElementById("stDue30").textContent = due30.length;
+
+  const alerts = [];
+  state.contracts.forEach(c => {
+    const dEnd = daysUntil(c.end);
+    if(dEnd < 0) alerts.push({txt:"عقد منتهٍ: " + c.tenant, cls:"danger"});
+    else if(dEnd <= 60) alerts.push({txt:"عقد ينتهي خلال " + dEnd + " يوم: " + c.tenant, cls:"danger"});
+    else if(dEnd <= 120) alerts.push({txt:"عقد ينتهي قريبًا: " + c.tenant, cls:"warn"});
+  });
+  upcoming.forEach(p => {
+    const d = daysUntil(p.issueDate);
+    if(d >= 0 && d <= 30) alerts.push({txt:"دفعة خلال " + d + " يوم: " + p.tenant + " — " + fmt(p.amount + (p.services||0)) + " ر.س", cls:"warn"});
+  });
+  const box = document.getElementById("alertsBox");
+  if(alerts.length === 0) box.innerHTML = "<span class='hint'>لا توجد تنبيهات حالية.</span>";
+  else box.innerHTML = "<ul class='alert-list'>" + alerts.slice(0,10).map(a => "<li class='"+a.cls+"'>"+a.txt+"</li>").join("") + "</ul>";
+
+  const tbody = document.getElementById("upcomingBody");
+  const sorted = upcoming.slice(0,6);
+  tbody.innerHTML = sorted.map(p => {
+    const st = p.status === "مدفوع" ? "<span class='badge b-ok'>مدفوع</span>" : "<span class='badge b-warn'>بانتظار التحقق</span>";
+    return `<tr><td>${p.tenant}</td><td dir="ltr">${p.issueDate}</td><td class="money">${fmt((p.amount||0)+(p.services||0))}</td><td>${st}</td></tr>`;
+  }).join("") || "<tr><td colspan='4' class='hint'>لا دفعات</td></tr>";
+}
+
+function renderProperties(){
+  const q = (document.getElementById("propSearch").value || "").trim().toLowerCase();
+  const rows = state.properties.filter(p =>
+    !q || (p.name||"").toLowerCase().includes(q) || (p.address||"").toLowerCase().includes(q));
+  document.getElementById("propsBody").innerHTML = rows.map(p => `
+    <tr>
+      <td>${p.name||""}</td><td>${p.address||""}</td><td>${p.type||""}</td><td>${p.units||0}</td>
+      <td><div class="row-actions">
+        <button class="iconbtn edit" onclick="openPropModal('${p.id}')">✏️</button>
+        <button class="iconbtn del" onclick="deleteProp('${p.id}')">🗑️</button>
+      </div></td>
+    </tr>`).join("") || "<tr><td colspan='5' class='hint'>لا توجد عقارات</td></tr>";
+}
+
+function renderContracts(){
+  const q = (document.getElementById("contractSearch").value || "").trim().toLowerCase();
+  const rows = state.contracts.filter(c =>
+    !q || (c.tenant||"").toLowerCase().includes(q) || (c.contractNo||"").toLowerCase().includes(q));
+  document.getElementById("contractsBody").innerHTML = rows.map(c => {
+    const badge = c.nextIssue ? `<span class="badge b-warn">${c.nextIssue}</span>` : `<span class="badge b-muted">—</span>`;
+    return `<tr>
+      <td>${c.tenant}</td><td dir="ltr">${c.contractNo||""}</td><td dir="ltr">${c.end||""}</td>
+      <td>${c.cycle||""}</td><td class="money">${fmt(c.annualValue)}</td>
+      <td><div class="row-actions">
+        <button class="iconbtn edit" onclick="openContractModal('${c.id}')">✏️</button>
+        <button class="iconbtn del" onclick="deleteContract('${c.id}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join("") || "<tr><td colspan='6' class='hint'>لا توجد عقود</td></tr>";
+}
+
+function renderPayments(){
+  const q = (document.getElementById("paymentSearch").value || "").trim().toLowerCase();
+  const rows = state.payments.filter(p => !q || (p.tenant||"").toLowerCase().includes(q));
+  document.getElementById("paymentsBody").innerHTML = rows.map(p => {
+    const total = (Number(p.amount)||0) + (Number(p.services)||0);
+    const st = p.status === "مدفوع" ? "<span class='badge b-ok'>مدفوع</span>" : "<span class='badge b-warn'>بانتظار</span>";
+    return `<tr>
+      <td>${p.tenant}</td><td dir="ltr">${p.issueDate||""}</td>
+      <td class="money">${fmt(p.amount)}</td><td class="money">${fmt(p.services)}</td>
+      <td class="money">${fmt(total)}</td><td>${st}</td>
+      <td><div class="row-actions">
+        <button class="iconbtn edit" onclick="openPaymentModal('${p.id}')">✏️</button>
+        <button class="iconbtn del" onclick="deletePayment('${p.id}')">🗑️</button>
+      </div></td>
+    </tr>`;
+  }).join("") || "<tr><td colspan='7' class='hint'>لا توجد دفعات</td></tr>";
+}
+
+/* ====== النوافذ المنبثقة ====== */
+function openModal(html){
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalBg").classList.add("open");
+}
+function closeModal(){
+  document.getElementById("modalBg").classList.remove("open");
+}
+
+/* ====== العقارات ====== */
+function openPropModal(id){
+  const p = id ? state.properties.find(x => x.id === id) : { id:"", name:"", address:"", type:"تجاري", units:1, notes:"" };
+  openModal(`
+    <h3>${id ? "تعديل عقار" : "إضافة عقار"}</h3>
+    <div class="form-grid">
+      <div class="field full"><label>اسم العقار</label><input id="f_name" value="${p.name||""}"></div>
+      <div class="field full"><label>العنوان</label><input id="f_address" value="${p.address||""}"></div>
+      <div class="field"><label>النوع</label>
+        <select id="f_type"><option ${p.type==="تجاري"?"selected":""}>تجاري</option><option ${p.type==="سكني"?"selected":""}>سكني</option><option ${p.type==="مختلط"?"selected":""}>مختلط</option></select>
+      </div>
+      <div class="field"><label>عدد الوحدات</label><input id="f_units" type="number" value="${p.units||0}"></div>
+      <div class="field full"><label>ملاحظات</label><textarea id="f_notes">${p.notes||""}</textarea></div>
+    </div>
+    <div class="row-actions" style="margin-top:14px;">
+      <button class="btn gold" style="flex:1" onclick="saveProp('${id||""}')">حفظ</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function saveProp(id){
+  const obj = {
+    id: id || uid("P"),
+    name: document.getElementById("f_name").value.trim(),
+    address: document.getElementById("f_address").value.trim(),
+    type: document.getElementById("f_type").value,
+    units: Number(document.getElementById("f_units").value)||0,
+    notes: document.getElementById("f_notes").value.trim()
+  };
+  if(!obj.name){ alert("اسم العقار مطلوب"); return; }
+  if(id){ const i = state.properties.findIndex(x => x.id === id); state.properties[i] = obj; }
+  else state.properties.push(obj);
+  saveState(); renderProperties(); closeModal();
+}
+function deleteProp(id){
+  if(!confirm("حذف العقار؟")) return;
+  state.properties = state.properties.filter(x => x.id !== id);
+  saveState(); renderProperties();
+}
+
+/* ====== العقود ====== */
+function openContractModal(id){
+  const c = id ? state.contracts.find(x => x.id === id) : { id:"", tenant:"", phone:"", rep:"", contractNo:"", start:"", end:"", cycle:"نصف سنوي", installments:1, annualValue:0, totalValue:0, nextIssue:"", notes:"", propertyId:"" };
+  const props = state.properties.map(p => `<option value="${p.id}" ${c.propertyId===p.id?"selected":""}>${p.name}</option>`).join("");
+  openModal(`
+    <h3>${id ? "تعديل عقد" : "إضافة عقد"}</h3>
+    <div class="form-grid">
+      <div class="field full"><label>المستأجر</label><input id="c_tenant" value="${c.tenant||""}"></div>
+      <div class="field"><label>الجوال</label><input id="c_phone" dir="ltr" value="${c.phone||""}"></div>
+      <div class="field"><label>الممثل</label><input id="c_rep" value="${c.rep||""}"></div>
+      <div class="field"><label>رقم العقد</label><input id="c_no" dir="ltr" value="${c.contractNo||""}"></div>
+      <div class="field"><label>العقار</label><select id="c_prop"><option value="">—</option>${props}</select></div>
+      <div class="field"><label>البداية</label><input id="c_start" type="date" value="${c.start||""}"></div>
+      <div class="field"><label>النهاية</label><input id="c_end" type="date" value="${c.end||""}"></div>
+      <div class="field"><label>الدورية</label><input id="c_cycle" value="${c.cycle||""}"></div>
+      <div class="field"><label>عدد الدفعات</label><input id="c_inst" type="number" value="${c.installments||0}"></div>
+      <div class="field"><label>القيمة السنوية (ر.س)</label><input id="c_annual" type="number" value="${c.annualValue||0}"></div>
+      <div class="field"><label>إجمالي العقد</label><input id="c_total" type="number" value="${c.totalValue||0}"></div>
+      <div class="field"><label>الدفعة القادمة</label><input id="c_next" type="date" value="${c.nextIssue||""}"></div>
+      <div class="field full"><label>ملاحظات</label><textarea id="c_notes">${c.notes||""}</textarea></div>
+    </div>
+    <div class="row-actions" style="margin-top:14px;">
+      <button class="btn gold" style="flex:1" onclick="saveContract('${id||""}')">حفظ</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function saveContract(id){
+  const obj = {
+    id: id || uid("C"),
+    tenant: document.getElementById("c_tenant").value.trim(),
+    phone: document.getElementById("c_phone").value.trim(),
+    rep: document.getElementById("c_rep").value.trim(),
+    contractNo: document.getElementById("c_no").value.trim(),
+    propertyId: document.getElementById("c_prop").value,
+    start: document.getElementById("c_start").value,
+    end: document.getElementById("c_end").value,
+    cycle: document.getElementById("c_cycle").value.trim(),
+    installments: Number(document.getElementById("c_inst").value)||0,
+    annualValue: Number(document.getElementById("c_annual").value)||0,
+    totalValue: Number(document.getElementById("c_total").value)||0,
+    nextIssue: document.getElementById("c_next").value,
+    notes: document.getElementById("c_notes").value.trim()
+  };
+  if(!obj.tenant){ alert("اسم المستأجر مطلوب"); return; }
+  if(id){ const i = state.contracts.findIndex(x => x.id === id); state.contracts[i] = obj; }
+  else state.contracts.push(obj);
+  saveState(); renderContracts(); renderDashboard(); closeModal();
+}
+function deleteContract(id){
+  if(!confirm("حذف العقد؟")) return;
+  state.contracts = state.contracts.filter(x => x.id !== id);
+  saveState(); renderContracts(); renderDashboard();
+}
+
+/* ====== الدفعات ====== */
+function openPaymentModal(id){
+  const p = id ? state.payments.find(x => x.id === id) : { id:"", contractId:"", tenant:"", contractNo:"", issueDate:"", amount:0, services:0, status:"بانتظار التحقق", notes:"" };
+  const contracts = state.contracts.map(c => `<option value="${c.id}" ${p.contractId===c.id?"selected":""}>${c.tenant} — ${c.contractNo}</option>`).join("");
+  openModal(`
+    <h3>${id ? "تعديل دفعة" : "إضافة دفعة"}</h3>
+    <div class="form-grid">
+      <div class="field full"><label>العقد</label><select id="p_contract" onchange="fillPaymentTenant()"><option value="">— اختر —</option>${contracts}</select></div>
+      <div class="field full"><label>اسم المستأجر</label><input id="p_tenant" value="${p.tenant||""}"></div>
+      <div class="field"><label>رقم العقد</label><input id="p_no" dir="ltr" value="${p.contractNo||""}"></div>
+      <div class="field"><label>تاريخ الإصدار</label><input id="p_date" type="date" value="${p.issueDate||""}"></div>
+      <div class="field"><label>المبلغ (ر.س)</label><input id="p_amount" type="number" value="${p.amount||0}"></div>
+      <div class="field"><label>خدمات (ر.س)</label><input id="p_services" type="number" value="${p.services||0}"></div>
+      <div class="field"><label>الحالة</label>
+        <select id="p_status">
+          <option ${p.status==="بانتظار التحقق"?"selected":""}>بانتظار التحقق</option>
+          <option ${p.status==="مدفوع"?"selected":""}>مدفوع</option>
+        </select>
+      </div>
+      <div class="field full"><label>ملاحظات</label><textarea id="p_notes">${p.notes||""}</textarea></div>
+    </div>
+    <div class="row-actions" style="margin-top:14px;">
+      <button class="btn gold" style="flex:1" onclick="savePayment('${id||""}')">حفظ</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+function fillPaymentTenant(){
+  const cid = document.getElementById("p_contract").value;
+  const c = state.contracts.find(x => x.id === cid);
+  if(c){
+    document.getElementById("p_tenant").value = c.tenant;
+    document.getElementById("p_no").value = c.contractNo;
+  }
+}
+function savePayment(id){
+  const cid = document.getElementById("p_contract").value;
+  const obj = {
+    id: id || uid("PAY"),
+    contractId: cid,
+    tenant: document.getElementById("p_tenant").value.trim(),
+    contractNo: document.getElementById("p_no").value.trim(),
+    issueDate: document.getElementById("p_date").value,
+    amount: Number(document.getElementById("p_amount").value)||0,
+    services: Number(document.getElementById("p_services").value)||0,
+    status: document.getElementById("p_status").value,
+    notes: document.getElementById("p_notes").value.trim()
+  };
+  if(!obj.tenant){ alert("اسم المستأجر مطلوب"); return; }
+  if(id){ const i = state.payments.findIndex(x => x.id === id); state.payments[i] = obj; }
+  else state.payments.push(obj);
+  saveState(); renderPayments(); renderDashboard(); closeModal();
+}
+function deletePayment(id){
+  if(!confirm("حذف الدفعة؟")) return;
+  state.payments = state.payments.filter(x => x.id !== id);
+  saveState(); renderPayments(); renderDashboard();
+}
+
+/* ====== التصدير والاستيراد ====== */
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "future-assets-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click(); URL.revokeObjectURL(url);
+}
+function importData(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.contracts) throw new Error("ملف غير صالح");
+      state = { properties: data.properties||[], contracts: data.contracts||[], payments: data.payments||[] };
+      saveState(); renderAll();
+      alert("تم الاستيراد بنجاح");
+    }catch(err){ alert("خطأ في الملف: " + err.message); }
+  };
+  reader.readAsText(file);
+}
+function resetAll(){
+  if(!confirm("إعادة تعيين كل البيانات؟ لا يمكن التراجع.")) return;
+  state = JSON.parse(JSON.stringify(SEED));
+  saveState(); renderAll();
+  alert("تمت إعادة التعيين");
+}
+
+/* ====== التشغيل التلقائي ====== */
+loadSettings();
+if(sessionStorage.getItem("fa_logged") === "1"){
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appScreen").style.display = "block";
+  initApp();
+}
+document.getElementById("loginPin").addEventListener("keypress", e => { if(e.key === "Enter") doLogin(); });
+</script>
+</body>
+</html>
+  
